@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./saturation.frag.glsl";
 
 export const saturationEffectDefinition: EffectDefinition = {
@@ -25,7 +26,7 @@ export const saturationEffectDefinition: EffectDefinition = {
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
 					// Map -100..100 → 0..2 (0 = grayscale, 1 = normal, 2 = oversaturated)
-					u_saturation: 1 + (effectParams.intensity as number) / 100,
+					u_saturation: 1 + getNumberParam(effectParams, "intensity") / 100,
 				}),
 			},
 		],

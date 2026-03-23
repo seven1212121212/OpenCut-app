@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import pass1Shader from "./skin-smooth-pass1.frag.glsl";
 import pass2Shader from "./skin-smooth-pass2.frag.glsl";
 
@@ -18,7 +19,7 @@ export const skinSmoothEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: pass1Shader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: ((effectParams.intensity as number) / 100) * 3,
+					u_intensity: (getNumberParam(effectParams, "intensity") / 100) * 3,
 				}),
 			},
 			{

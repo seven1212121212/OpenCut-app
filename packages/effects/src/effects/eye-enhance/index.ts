@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./eye-enhance.frag.glsl";
 
 /** Eye enhance — brighten and sharpen eye regions */
@@ -18,8 +19,8 @@ export const eyeEnhanceEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_brightness: (effectParams.brightness as number) / 400,
-					u_contrast: 1 + (effectParams.contrast as number) / 200,
+					u_brightness: getNumberParam(effectParams, "brightness") / 400,
+					u_contrast: 1 + getNumberParam(effectParams, "contrast") / 200,
 				}),
 			},
 		],

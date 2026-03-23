@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import pass1Shader from "./oil-paint-pass1.frag.glsl";
 import pass2Shader from "./oil-paint-pass2.frag.glsl";
 
@@ -19,13 +20,13 @@ export const oilPaintEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: pass1Shader,
 				uniforms: ({ effectParams }) => ({
-					u_levels: effectParams.levels as number,
+					u_levels: getNumberParam(effectParams, "levels", 8),
 				}),
 			},
 			{
 				fragmentShader: pass2Shader,
 				uniforms: ({ effectParams }) => ({
-					u_radius: effectParams.radius as number,
+					u_radius: getNumberParam(effectParams, "radius", 4),
 				}),
 			},
 		],

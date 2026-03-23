@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./slim-face.frag.glsl";
 
 /** Slim face — pinch warp along jawline for face slimming */
@@ -24,7 +25,7 @@ export const slimFaceEffectDefinition: EffectDefinition = {
 
 					return {
 						// No-op when jaw landmarks are missing to avoid warping arbitrary content
-						u_intensity: jawCenter ? (effectParams.intensity as number) / 100 : 0,
+						u_intensity: jawCenter ? getNumberParam(effectParams, "intensity") / 100 : 0,
 						u_jawCenter: jawCenter ?? [0.5, 0.6],
 					};
 				},

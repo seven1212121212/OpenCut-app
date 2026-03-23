@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./vignette.frag.glsl";
 
 export const vignetteEffectDefinition: EffectDefinition = {
@@ -18,9 +19,9 @@ export const vignetteEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: (effectParams.intensity as number) / 100,
-					u_radius: (effectParams.radius as number) / 100 * 0.707,
-					u_softness: (effectParams.softness as number) / 100 * 0.5,
+					u_intensity: getNumberParam(effectParams, "intensity") / 100,
+					u_radius: getNumberParam(effectParams, "radius") / 100 * 0.707,
+					u_softness: getNumberParam(effectParams, "softness") / 100 * 0.5,
 				}),
 			},
 		],

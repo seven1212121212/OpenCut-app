@@ -1,6 +1,7 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
 import { hexToRgb } from "../../utils/color";
+import { getNumberParam, getStringParam } from "../../utils/params";
 import fragmentShader from "./blush.frag.glsl";
 
 /** Blush — soft color blend at cheek positions from face landmarks */
@@ -19,8 +20,8 @@ export const blushEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams, context }) => ({
-					u_intensity: (effectParams.intensity as number) / 100,
-					u_color: hexToRgb(effectParams.color as string),
+					u_intensity: getNumberParam(effectParams, "intensity") / 100,
+					u_color: hexToRgb(getStringParam(effectParams, "color", "#ff9999")),
 					u_cheekLeft: context?.cheekLeft ?? [0.35, 0.55],
 					u_cheekRight: context?.cheekRight ?? [0.65, 0.55],
 					u_cheekRadius: context?.cheekRadius ?? 0.08,

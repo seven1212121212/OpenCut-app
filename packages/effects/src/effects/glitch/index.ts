@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import pass1Shader from "./glitch-pass1.frag.glsl";
 import pass2Shader from "./glitch-pass2.frag.glsl";
 
@@ -20,16 +21,16 @@ export const glitchEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: pass1Shader,
 				uniforms: ({ effectParams, width, time }) => ({
-					u_intensity: (effectParams.intensity as number) / 1000,
-					u_colorSplit: (effectParams.colorSplit as number) / (width * 10),
-					u_time: (time ?? 0) * ((effectParams.speed as number) / 50),
+					u_intensity: getNumberParam(effectParams, "intensity") / 1000,
+					u_colorSplit: getNumberParam(effectParams, "colorSplit") / (width * 10),
+					u_time: (time ?? 0) * (getNumberParam(effectParams, "speed", 50) / 50),
 				}),
 			},
 			{
 				fragmentShader: pass2Shader,
 				uniforms: ({ effectParams, time }) => ({
-					u_intensity: (effectParams.intensity as number) / 100,
-					u_time: (time ?? 0) * ((effectParams.speed as number) / 50),
+					u_intensity: getNumberParam(effectParams, "intensity") / 100,
+					u_time: (time ?? 0) * (getNumberParam(effectParams, "speed", 50) / 50),
 				}),
 			},
 		],

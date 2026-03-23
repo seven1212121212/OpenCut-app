@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./chromatic-aberration.frag.glsl";
 
 export const chromaticAberrationEffectDefinition: EffectDefinition = {
@@ -17,8 +18,8 @@ export const chromaticAberrationEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: (effectParams.intensity as number) / 10,
-					u_angle: ((effectParams.angle as number) * Math.PI) / 180,
+					u_intensity: getNumberParam(effectParams, "intensity") / 10,
+					u_angle: (getNumberParam(effectParams, "angle") * Math.PI) / 180,
 				}),
 			},
 		],

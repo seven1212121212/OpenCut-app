@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./face-brighten.frag.glsl";
 
 /** Face brighten — soft light blend, optionally masked to face region */
@@ -17,7 +18,7 @@ export const faceBrightenEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: (effectParams.intensity as number) / 200,
+					u_intensity: getNumberParam(effectParams, "intensity") / 200,
 				}),
 			},
 		],

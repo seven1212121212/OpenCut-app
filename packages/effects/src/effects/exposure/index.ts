@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./exposure.frag.glsl";
 
 export const exposureEffectDefinition: EffectDefinition = {
@@ -24,7 +25,7 @@ export const exposureEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_exposure: effectParams.stops as number,
+					u_exposure: getNumberParam(effectParams, "stops"),
 				}),
 			},
 		],

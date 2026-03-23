@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./color-balance.frag.glsl";
 
 /** 3-way color grading: shadows, midtones, highlights */
@@ -26,19 +27,19 @@ export const colorBalanceEffectDefinition: EffectDefinition = {
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
 					u_shadows: [
-						(effectParams.shadowsRed as number) / 200,
-						(effectParams.shadowsGreen as number) / 200,
-						(effectParams.shadowsBlue as number) / 200,
+						getNumberParam(effectParams, "shadowsRed") / 200,
+						getNumberParam(effectParams, "shadowsGreen") / 200,
+						getNumberParam(effectParams, "shadowsBlue") / 200,
 					],
 					u_midtones: [
-						(effectParams.midtonesRed as number) / 200,
-						(effectParams.midtonesGreen as number) / 200,
-						(effectParams.midtonesBlue as number) / 200,
+						getNumberParam(effectParams, "midtonesRed") / 200,
+						getNumberParam(effectParams, "midtonesGreen") / 200,
+						getNumberParam(effectParams, "midtonesBlue") / 200,
 					],
 					u_highlights: [
-						(effectParams.highlightsRed as number) / 200,
-						(effectParams.highlightsGreen as number) / 200,
-						(effectParams.highlightsBlue as number) / 200,
+						getNumberParam(effectParams, "highlightsRed") / 200,
+						getNumberParam(effectParams, "highlightsGreen") / 200,
+						getNumberParam(effectParams, "highlightsBlue") / 200,
 					],
 				}),
 			},

@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./hue-shift.frag.glsl";
 
 export const hueShiftEffectDefinition: EffectDefinition = {
@@ -25,7 +26,7 @@ export const hueShiftEffectDefinition: EffectDefinition = {
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
 					// Convert degrees to 0..1 range for HSL rotation
-					u_hueShift: (effectParams.degrees as number) / 360,
+					u_hueShift: getNumberParam(effectParams, "degrees") / 360,
 				}),
 			},
 		],

@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./gamma.frag.glsl";
 
 export const gammaEffectDefinition: EffectDefinition = {
@@ -24,7 +25,7 @@ export const gammaEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_gamma: effectParams.value as number,
+					u_gamma: getNumberParam(effectParams, "value", 1.0),
 				}),
 			},
 		],

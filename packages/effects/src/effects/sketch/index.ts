@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import pass1Shader from "./sketch-pass1.frag.glsl";
 import pass2Shader from "./sketch-pass2.frag.glsl";
 
@@ -19,13 +20,13 @@ export const sketchEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: pass1Shader,
 				uniforms: ({ effectParams }) => ({
-					u_lineWidth: effectParams.lineWidth as number,
+					u_lineWidth: getNumberParam(effectParams, "lineWidth", 1),
 				}),
 			},
 			{
 				fragmentShader: pass2Shader,
 				uniforms: ({ effectParams }) => ({
-					u_threshold: (effectParams.threshold as number) / 100,
+					u_threshold: getNumberParam(effectParams, "threshold") / 100,
 				}),
 			},
 		],

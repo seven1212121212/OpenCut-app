@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam, getBooleanParam } from "../../utils/params";
 import fragmentShader from "./film-grain.frag.glsl";
 
 export const filmGrainEffectDefinition: EffectDefinition = {
@@ -18,9 +19,9 @@ export const filmGrainEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams, time }) => ({
-					u_intensity: (effectParams.intensity as number) / 400,
-					u_grainSize: effectParams.size as number,
-					u_time: effectParams.animated ? (time ?? 0) : 0,
+					u_intensity: getNumberParam(effectParams, "intensity") / 400,
+					u_grainSize: getNumberParam(effectParams, "size", 2),
+					u_time: getBooleanParam(effectParams, "animated", true) ? (time ?? 0) : 0,
 				}),
 			},
 		],

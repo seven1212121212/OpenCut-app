@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./pixelate.frag.glsl";
 
 export const pixelateEffectDefinition: EffectDefinition = {
@@ -16,7 +17,7 @@ export const pixelateEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_blockSize: effectParams.blockSize as number,
+					u_blockSize: getNumberParam(effectParams, "blockSize", 10),
 				}),
 			},
 		],

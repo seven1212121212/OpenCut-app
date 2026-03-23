@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./teeth-whiten.frag.glsl";
 
 /** Teeth whiten — desaturate + brighten, ideally masked to mouth region */
@@ -17,7 +18,7 @@ export const teethWhitenEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: (effectParams.intensity as number) / 200,
+					u_intensity: getNumberParam(effectParams, "intensity") / 200,
 				}),
 			},
 		],

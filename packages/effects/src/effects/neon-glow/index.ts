@@ -1,6 +1,7 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
 import { hexToRgb } from "../../utils/color";
+import { getNumberParam, getStringParam } from "../../utils/params";
 import pass1Shader from "./neon-glow-pass1.frag.glsl";
 import pass2Shader from "./neon-glow-pass2.frag.glsl";
 
@@ -21,14 +22,14 @@ export const neonGlowEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: pass1Shader,
 				uniforms: ({ effectParams }) => ({
-					u_threshold: (effectParams.threshold as number) / 100,
+					u_threshold: getNumberParam(effectParams, "threshold") / 100,
 				}),
 			},
 			{
 				fragmentShader: pass2Shader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: (effectParams.intensity as number) / 50,
-					u_glowColor: hexToRgb(effectParams.color as string),
+					u_intensity: getNumberParam(effectParams, "intensity") / 50,
+					u_glowColor: hexToRgb(getStringParam(effectParams, "color", "#00ff88")),
 				}),
 			},
 		],

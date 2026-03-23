@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./sharpen.frag.glsl";
 
 export const sharpenEffectDefinition: EffectDefinition = {
@@ -16,7 +17,7 @@ export const sharpenEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_intensity: (effectParams.intensity as number) / 100,
+					u_intensity: getNumberParam(effectParams, "intensity") / 100,
 				}),
 			},
 		],

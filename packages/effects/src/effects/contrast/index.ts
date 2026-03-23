@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./contrast.frag.glsl";
 
 export const contrastEffectDefinition: EffectDefinition = {
@@ -25,7 +26,7 @@ export const contrastEffectDefinition: EffectDefinition = {
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
 					// Map -100..100 → 0..2 (0 = no contrast, 1 = normal, 2 = max)
-					u_contrast: 1 + (effectParams.intensity as number) / 100,
+					u_contrast: 1 + getNumberParam(effectParams, "intensity") / 100,
 				}),
 			},
 		],

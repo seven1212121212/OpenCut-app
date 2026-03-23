@@ -1,5 +1,6 @@
 import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
+import { getNumberParam } from "../../utils/params";
 import fragmentShader from "./temperature.frag.glsl";
 
 export const temperatureEffectDefinition: EffectDefinition = {
@@ -24,7 +25,7 @@ export const temperatureEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader,
 				uniforms: ({ effectParams }) => ({
-					u_temperature: (effectParams.warmth as number) / 400,
+					u_temperature: getNumberParam(effectParams, "warmth") / 400,
 				}),
 			},
 		],

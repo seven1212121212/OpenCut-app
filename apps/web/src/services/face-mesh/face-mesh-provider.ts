@@ -19,6 +19,9 @@ let pendingTimeoutId: ReturnType<typeof setTimeout> | null = null;
 /** Detection timeout in milliseconds */
 const DETECTION_TIMEOUT_MS = 5000;
 
+/** MediaPipe Face Mesh version — must match package.json dependency */
+const MEDIAPIPE_VERSION = "0.4.1657299874";
+
 /** Types that MediaPipe FaceMesh accepts */
 type MediaPipeImageSource =
 	| HTMLImageElement
@@ -80,7 +83,7 @@ async function loadFaceMesh(): Promise<FaceMeshType | null> {
 		const { FaceMesh } = await import("@mediapipe/face_mesh");
 		const fm = new FaceMesh({
 			locateFile: (file: string) =>
-				`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`,
+				`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@${MEDIAPIPE_VERSION}/${file}`,
 		});
 		fm.setOptions({
 			maxNumFaces: 1,
