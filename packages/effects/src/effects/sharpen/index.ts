@@ -1,0 +1,24 @@
+import type { EffectDefinition } from "../../types";
+import { EffectCategory } from "../../categories";
+import fragmentShader from "./sharpen.frag.glsl";
+
+export const sharpenEffectDefinition: EffectDefinition = {
+	type: "sharpen",
+	name: "Sharpen",
+	category: EffectCategory.ARTISTIC,
+	keywords: ["sharpen", "crisp", "detail", "enhance", "unsharp mask"],
+	params: [
+		{ key: "intensity", label: "Intensity", type: "number", default: 50, min: 0, max: 100, step: 1 },
+	],
+	renderer: {
+		type: "webgl",
+		passes: [
+			{
+				fragmentShader,
+				uniforms: ({ effectParams }) => ({
+					u_intensity: (effectParams.intensity as number) / 100,
+				}),
+			},
+		],
+	},
+};

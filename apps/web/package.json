@@ -24,6 +24,8 @@
     "@hugeicons/core-free-icons": "^3.1.1",
     "@hugeicons/react": "^1.1.4",
     "@huggingface/transformers": "^3.8.1",
+    "@mediapipe/face_mesh": "0.4.1633559619",
+    "@opencut/effects": "workspace:*",
     "@opencut/env": "workspace:*",
     "@opencut/ui": "workspace:*",
     "@radix-ui/react-accordion": "^1.2.12",

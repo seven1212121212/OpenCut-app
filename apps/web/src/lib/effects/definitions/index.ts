@@ -1,13 +1,2 @@
-import { hasEffect, registerEffect } from "../registry";
-import { blurEffectDefinition } from "./blur";
-
-const defaultEffects = [blurEffectDefinition];
-
-export function registerDefaultEffects(): void {
-	for (const definition of defaultEffects) {
-		if (hasEffect({ effectType: definition.type })) {
-			continue;
-		}
-		registerEffect({ definition });
-	}
-}
+/** Re-export from @opencut/effects package */
+export { registerAllEffects as registerDefaultEffects } from "@opencut/effects";
