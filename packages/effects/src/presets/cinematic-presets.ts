@@ -10,9 +10,9 @@ export const cinematicPresets: EffectPreset[] = [
 			{
 				effectType: "color-balance",
 				params: {
-					shadowsR: -30, shadowsG: 10, shadowsB: 30,
-					midsR: 0, midsG: 0, midsB: 0,
-					highlightsR: 30, highlightsG: 10, highlightsB: -20,
+					shadowsRed: -30, shadowsGreen: 10, shadowsBlue: 30,
+					midtonesRed: 0, midtonesGreen: 0, midtonesBlue: 0,
+					highlightsRed: 30, highlightsGreen: 10, highlightsBlue: -20,
 				},
 			},
 			{ effectType: "contrast", params: { intensity: 15 } },

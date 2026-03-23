@@ -141,7 +141,7 @@ describe("Oil Paint", () => {
 	test("radius max is capped at 5 for performance", () => {
 		const radiusParam = oilPaintEffectDefinition.params.find((p) => p.key === "radius");
 		if (radiusParam?.type === "number") {
-			expect(radiusParam.max).toBeLessThanOrEqual(10);
+			expect(radiusParam.max).toBeLessThanOrEqual(5);
 		}
 	});
 });

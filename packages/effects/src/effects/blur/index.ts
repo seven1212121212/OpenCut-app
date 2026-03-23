@@ -2,6 +2,18 @@ import type { EffectDefinition } from "../../types";
 import { EffectCategory } from "../../categories";
 import blurFragmentShader from "./blur.frag.glsl";
 
+/** Parse and validate intensity parameter, guarding against NaN and clamping to valid range */
+const parseIntensity = (rawIntensity: unknown): number => {
+	const parsedIntensity =
+		typeof rawIntensity === "number"
+			? rawIntensity
+			: Number.parseFloat(String(rawIntensity));
+	if (!Number.isFinite(parsedIntensity)) {
+		return 0;
+	}
+	return Math.min(Math.max(parsedIntensity, 0), 100);
+};
+
 /** Gaussian blur — 2-pass (horizontal + vertical) for smooth, artifact-free results */
 export const blurEffectDefinition: EffectDefinition = {
 	type: "blur",
@@ -25,10 +37,7 @@ export const blurEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: blurFragmentShader,
 				uniforms: ({ effectParams, width }) => {
-					const intensity =
-						typeof effectParams.intensity === "number"
-							? effectParams.intensity
-							: Number.parseFloat(String(effectParams.intensity));
+					const intensity = parseIntensity(effectParams.intensity);
 					return {
 						u_sigma: Math.max((intensity / 5) * (width / 1920), 0.001),
 						u_direction: [1, 0],
@@ -38,10 +47,7 @@ export const blurEffectDefinition: EffectDefinition = {
 			{
 				fragmentShader: blurFragmentShader,
 				uniforms: ({ effectParams, height }) => {
-					const intensity =
-						typeof effectParams.intensity === "number"
-							? effectParams.intensity
-							: Number.parseFloat(String(effectParams.intensity));
+					const intensity = parseIntensity(effectParams.intensity);
 					return {
 						u_sigma: Math.max((intensity / 5) * (height / 1080), 0.001),
 						u_direction: [0, 1],

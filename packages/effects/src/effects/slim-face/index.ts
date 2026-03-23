@@ -16,11 +16,18 @@ export const slimFaceEffectDefinition: EffectDefinition = {
 		passes: [
 			{
 				fragmentShader,
-				uniforms: ({ effectParams, context }) => ({
-					u_intensity: (effectParams.intensity as number) / 100,
-					// Default jaw center if no face detection
-					u_jawCenter: context?.jawPoints?.slice(0, 2) ?? [0.5, 0.6],
-				}),
+				uniforms: ({ effectParams, context }) => {
+					const jawCenter =
+						context?.jawPoints && context.jawPoints.length >= 2
+							? context.jawPoints.slice(0, 2)
+							: null;
+
+					return {
+						// No-op when jaw landmarks are missing to avoid warping arbitrary content
+						u_intensity: jawCenter ? (effectParams.intensity as number) / 100 : 0,
+						u_jawCenter: jawCenter ?? [0.5, 0.6],
+					};
+				},
 			},
 		],
 	},

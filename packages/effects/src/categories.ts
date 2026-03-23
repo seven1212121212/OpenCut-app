@@ -1,9 +1,11 @@
 /** Effect categories for UI grouping */
-export enum EffectCategory {
-	COLOR_TONE = "color-tone",
-	ARTISTIC = "artistic",
-	BEAUTY = "beauty",
-}
+export const EffectCategory = {
+	COLOR_TONE: "color-tone",
+	ARTISTIC: "artistic",
+	BEAUTY: "beauty",
+} as const;
+
+export type EffectCategory = (typeof EffectCategory)[keyof typeof EffectCategory];
 
 export interface EffectCategoryMeta {
 	label: string;

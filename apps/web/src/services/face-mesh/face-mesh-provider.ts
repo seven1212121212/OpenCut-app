@@ -10,8 +10,10 @@ import type { FaceMesh as FaceMeshType, Results } from "@mediapipe/face_mesh";
 
 let faceMeshInstance: FaceMeshType | null = null;
 let isLoading = false;
-/** Resolve function for the current pending detection — avoids race conditions */
+/** Shared in-flight promise for pending detections — avoids race conditions */
+let pendingDetection: Promise<Results> | null = null;
 let pendingResolve: ((results: Results) => void) | null = null;
+let pendingReject: ((error: Error) => void) | null = null;
 
 /** Lazy-load MediaPipe Face Mesh WASM module */
 async function loadFaceMesh(): Promise<FaceMeshType | null> {
@@ -91,11 +93,29 @@ export async function detectFace(
 		return { faceDetected: false };
 	}
 
-	// Promise-based approach avoids race conditions with concurrent calls
-	const results = await new Promise<Results>((resolve) => {
+	// Reuse existing in-flight detection if one exists
+	if (pendingDetection) {
+		const results = await pendingDetection;
+		if (
+			!results?.multiFaceLandmarks ||
+			results.multiFaceLandmarks.length === 0
+		) {
+			return { faceDetected: false };
+		}
+		return landmarksToContext(results.multiFaceLandmarks[0]);
+	}
+
+	// Create new detection promise
+	pendingDetection = new Promise<Results>((resolve, reject) => {
 		pendingResolve = resolve;
+		pendingReject = reject;
 		fm.send({ image: source as HTMLCanvasElement });
 	});
+
+	const results = await pendingDetection;
+	pendingDetection = null;
+	pendingResolve = null;
+	pendingReject = null;
 
 	if (
 		!results?.multiFaceLandmarks ||
@@ -114,9 +134,15 @@ export function isFaceMeshReady(): boolean {
 
 /** Clean up MediaPipe resources */
 export function disposeFaceMesh(): void {
+	// Settle any pending detection before disposing
+	if (pendingReject) {
+		pendingReject(new Error("Face mesh disposed"));
+		pendingReject = null;
+		pendingResolve = null;
+		pendingDetection = null;
+	}
 	if (faceMeshInstance) {
 		faceMeshInstance.close();
 		faceMeshInstance = null;
 	}
-	pendingResolve = null;
 }
