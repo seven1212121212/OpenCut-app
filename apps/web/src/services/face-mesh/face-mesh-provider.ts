@@ -42,7 +42,6 @@ async function loadFaceMesh(): Promise<FaceMeshType | null> {
 		faceMeshInstance = fm;
 		return fm;
 	} catch (err) {
-		console.warn("[face-mesh] Failed to load MediaPipe:", err);
 		return null;
 	} finally {
 		isLoading = false;
