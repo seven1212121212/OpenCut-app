@@ -13,6 +13,8 @@ import {
 import { resolveEffectParamsAtTime } from "@/lib/animation/effect-param-channel";
 import { TIME_EPSILON_SECONDS } from "@/constants/animation-constants";
 import { getEffect } from "@/lib/effects";
+import { EffectCategory, type EffectContext } from "@opencut/effects";
+import { detectFace } from "@/services/face-mesh";
 import { webglEffectRenderer } from "../webgl-effect-renderer";
 
 export interface VisualNodeParams {
@@ -50,7 +52,7 @@ export abstract class VisualNode<
 		);
 	}
 
-	protected renderVisual({
+	protected async renderVisual({
 		renderer,
 		source,
 		sourceWidth,
@@ -62,7 +64,7 @@ export abstract class VisualNode<
 		sourceWidth: number;
 		sourceHeight: number;
 		timelineTime: number;
-	}): void {
+	}): Promise<void> {
 		renderer.context.save();
 
 		const animationLocalTime = this.getAnimationLocalTime({ time: timelineTime });
@@ -127,6 +129,16 @@ export abstract class VisualNode<
 
 		let currentResult: CanvasImageSource = elementCanvas;
 
+		// Detect face once per frame if any beauty effect is active
+		const hasBeautyEffect = enabledEffects.some((e) => {
+			const def = getEffect({ effectType: e.type });
+			return def.category === EffectCategory.BEAUTY;
+		});
+		let faceContext: EffectContext | undefined;
+		if (hasBeautyEffect) {
+			faceContext = await detectFace(elementCanvas);
+		}
+
 		for (const effect of enabledEffects) {
 			const resolvedParams = resolveEffectParamsAtTime({
 				effect,
@@ -134,12 +146,18 @@ export abstract class VisualNode<
 				localTime: animationLocalTime,
 			});
 			const definition = getEffect({ effectType: effect.type });
+			const context =
+				definition.category === EffectCategory.BEAUTY
+					? faceContext
+					: undefined;
 			const passes = definition.renderer.passes.map((pass) => ({
 				fragmentShader: pass.fragmentShader,
 				uniforms: pass.uniforms({
 					effectParams: resolvedParams,
 					width: scaledWidth,
 					height: scaledHeight,
+					time: timelineTime,
+					context,
 				}),
 			}));
 			currentResult = webglEffectRenderer.applyEffect({

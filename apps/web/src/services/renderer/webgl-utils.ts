@@ -1,4 +1,4 @@
-import VERTEX_SHADER_SOURCE from "@/lib/effects/effect.vert.glsl";
+import { vertexShader as VERTEX_SHADER_SOURCE } from "@opencut/effects";
 
 export interface EffectPassData {
 	fragmentShader: string;
